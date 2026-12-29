@@ -1,0 +1,17 @@
+{
+  "name": "battery-operations-module",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node --check src/index.js && node --check src/services/batteryOperations.service.js && node --check src/controllers/batteryOperations.controller.js && node --check src/routes/batteryOperations.routes.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mssql": "^11.0.1"
+  }
+}
