@@ -11,7 +11,7 @@ import {
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "reports", label: "Reports", icon: FileBarChart2 },
-  { id: "telemetry", label: "Pack Telemetry", icon: Activity },
+  { id: "telemetry", label: "Telemetry", icon: Activity },
   { id: "alerts", label: "Alerts & Alarms", icon: BellRing },
   { id: "thermal", label: "Thermal Map", icon: Thermometer },
   { id: "settings", label: "Settings", icon: Settings },
