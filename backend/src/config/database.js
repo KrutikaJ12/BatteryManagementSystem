@@ -15,7 +15,7 @@ function getConfig() {
     pool: {
       max: Number(process.env.DB_POOL_MAX || 20),
       min: 0,
-      idleTimeoutMillis: 30000
+      idleTimeoutMillis: 20000
     },
     requestTimeout: Number(process.env.DB_REQUEST_TIMEOUT_MS || 60000)
   };
