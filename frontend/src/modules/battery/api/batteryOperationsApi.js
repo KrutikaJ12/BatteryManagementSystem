@@ -44,4 +44,68 @@ export const batteryOperationsApi = {
   battery: (batteryId) => request(`/batteries/${batteryId}`),
   telemetry: (batteryId, params) =>
     request(`/batteries/${batteryId}/telemetry${qs(params)}`),
+
+  // SummaryReport ke liye
+  summaryReport: ({
+    fromDate,
+    toDate,
+    assetId,
+    search,
+    pageNumber = 1,
+    pageSize = 25,
+    sortBy = "ReportDate",
+    sortDirection = "DESC",
+    range,
+  } = {}) =>
+    request(
+      `/reports/summary${qs({
+        fromDate,
+        toDate,
+        assetId: assetId && assetId !== "ALL" ? assetId : undefined,
+        search,
+        pageNumber,
+        pageSize,
+        sortBy,
+        sortDirection,
+        range,
+      })}`
+    ),
+
+  // CellReport ke liye
+  cellReport: ({
+    batteryId,
+    vehicleNo,
+    fromDate,
+    toDate,
+    reportTypes,
+    pageNumber = 1,
+    pageSize = 50,
+  } = {}) => {
+    const reportTypeParam = Array.isArray(reportTypes)
+      ? reportTypes.join(",")
+      : reportTypes;
+
+    if (batteryId) {
+      return request(
+        `/batteries/${encodeURIComponent(batteryId)}/cell-report${qs({
+          fromDate,
+          toDate,
+          reportTypes: reportTypeParam,
+          pageNumber,
+          pageSize,
+        })}`
+      );
+    }
+
+    return request(
+      `/reports/cells${qs({
+        vehicleNo,
+        fromDate,
+        toDate,
+        reportTypes: reportTypeParam,
+        pageNumber,
+        pageSize,
+      })}`
+    );
+  },
 };

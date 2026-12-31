@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import {
   Routes,
@@ -10,8 +9,12 @@ import {
 
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
-import Reports from "./pages/Reports";
-
+import SummaryReport from "./pages/SummaryReport";
+import CellReport from "./pages/CellReport";
+import Telemetry from "./pages/Telemetry";
+import Alerts from "./pages/Alerts";
+import ThermalMap from "./pages/ThermalMap";
+import Settings from "./pages/Settings";
 import BatteryOperationsDashboard from "./modules/battery/pages/BatteryOperationsDashboard";
 import BatteryDetails from "./modules/battery/pages/BatteryDetails";
 
@@ -21,7 +24,7 @@ function BatteryDetailsRoute() {
 
   return (
     <BatteryDetails
-      batteryId={batteryId}
+      batteryId={batteryId ? decodeURIComponent(batteryId) : ""}
       onBack={() => navigate("/")}
     />
   );
@@ -53,7 +56,7 @@ function MainLayout() {
 
   const handleOpenBattery = (batteryId) => {
     if (batteryId == null) return;
-    navigate(`/batteries/${batteryId}`);
+    navigate(`/batteries/${encodeURIComponent(String(batteryId))}`);
   };
 
   return (
@@ -77,23 +80,23 @@ function MainLayout() {
           {activePage === "dashboard" && (
             <BatteryOperationsDashboard
               onOpenBattery={handleOpenBattery}
+              globalSearch={search}
             />
           )}
-
-          {activePage === "reports" && (
-            <Reports globalSearch={search} />
+          {activePage === "reports" && <SummaryReport globalSearch={search} />}
+          {activePage === "summary-report" && (
+            <SummaryReport globalSearch={search} />
           )}
-
-          {activePage !== "dashboard" && activePage !== "reports" && (
-            <div className="bg-white dark:bg-[#131d31] border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
-              <h2 className="text-lg font-semibold capitalize mb-1">
-                {activePage}
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                {activePage} module ready hai.
-              </p>
-            </div>
+          {activePage === "cell-report" && <CellReport globalSearch={search} />}
+          {activePage === "telemetry" && (
+            <Telemetry
+              globalSearch={search}
+              onOpenBattery={handleOpenBattery}
+            />
           )}
+          {activePage === "alerts" && <Alerts globalSearch={search} />}
+          {activePage === "thermal" && <ThermalMap />}
+          {activePage === "settings" && <Settings />}
         </main>
       </div>
     </div>
