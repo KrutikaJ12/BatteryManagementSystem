@@ -1,37 +1,87 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const batteryRoutes = require('./routes/batteryOperations.routes');
+require("dotenv").config();
+
+const express = require("express");
+const cors = require("cors");
+
+const { connectDB } = require("./config/database");
+
+const authRoutes = require("./routes/authRoutes");
+const batteryRoutes = require("./routes/batteryOperations.routes");
+
+const authenticateToken = require("./middleware/authenticateToken");
 
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 
-/*
-  Replace this demo middleware with your application's existing JWT middleware.
-  It must set req.user.CustomerID (or customer_id/customerId). UserID is optional.
-*/
-app.use((req, _res, next) => {
-  if (!req.user && process.env.NODE_ENV !== 'production') {
-    const customer = req.header('x-dev-customer-id');
-    const user = req.header('x-dev-user-id');
-    if (customer) req.user = { CustomerID: Number(customer), UserID: user ? Number(user) : null };
-  }
-  next();
-});
+// Public authentication routes
+app.use("/api/auth", authRoutes);
 
-app.use('/api/battery-operations', batteryRoutes);
+// Protected Battery Operations routes
+app.use(
+    "/api/battery-operations",
+    authenticateToken,
+    batteryRoutes
+);
 
+// Global error handler
+// Global error handler
 app.use((err, _req, res, _next) => {
-  console.error(err);
-  const sqlNumber = err?.number ?? err?.originalError?.info?.number;
-  let status = err.statusCode || 500;
-  if ([51100,51101,51102,51103,51104,51105,51106].includes(sqlNumber)) status = 409;
-  res.status(status).json({
-    message: err.message || 'Unexpected server error.',
-    code: sqlNumber || undefined
-  });
+    console.error("API Error:", err.message);
+
+    const sqlNumber =
+        err?.number ?? err?.originalError?.info?.number;
+
+    let status = err.statusCode || 500;
+
+    // Swap-related conflicts and battery safety validations
+    const conflictErrors = [
+        51100, 51101, 51102, 51103, 51104, 51105, 51106,
+        51107, 51108, 51109, 51110, 51111
+    ];
+
+    // Invalid request parameters
+    const badRequestErrors = [
+        51120, 51122
+    ];
+
+    // Battery not found or inaccessible
+    const notFoundErrors = [
+        51121
+    ];
+
+    if (conflictErrors.includes(sqlNumber)) {
+        status = 409;
+    } else if (badRequestErrors.includes(sqlNumber)) {
+        status = 400;
+    } else if (notFoundErrors.includes(sqlNumber)) {
+        status = 404;
+    }
+
+    res.status(status).json({
+        success: false,
+        message: err.message || "Unexpected server error.",
+        code: sqlNumber || undefined,
+    });
 });
 
+// Start server after database connection
 const port = Number(process.env.PORT || 3001);
-app.listen(port, () => console.log(`Battery Operations API listening on ${port}`));
+
+async function startServer() {
+    try {
+        await connectDB();
+
+        app.listen(port, () => {
+            console.log(
+                `Battery Operations API listening on port ${port}`
+            );
+        });
+    } catch (error) {
+        console.error("Server startup failed:", error.message);
+        process.exit(1);
+    }
+}
+
+startServer();
