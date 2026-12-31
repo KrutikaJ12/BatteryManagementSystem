@@ -5,6 +5,7 @@ import {
   Navigate,
   useNavigate,
   useParams,
+  useLocation,
 } from "react-router-dom";
 
 import Header from "./components/Header";
@@ -15,8 +16,32 @@ import Telemetry from "./pages/Telemetry";
 import Alerts from "./pages/Alerts";
 import ThermalMap from "./pages/ThermalMap";
 import Settings from "./pages/Settings";
+import Reports from "./pages/Reports";
+import Login from "./pages/Login";
+
+import { AuthProvider, useAuth } from "./context/AuthContext";
+
 import BatteryOperationsDashboard from "./modules/battery/pages/BatteryOperationsDashboard";
 import BatteryDetails from "./modules/battery/pages/BatteryDetails";
+
+function ProtectedRoute({ children }) {
+  const { isAuthenticated, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-100 dark:bg-[#0b1220]">
+        <p className="text-sm text-slate-500">Loading...</p>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+
+  return children;
+}
 
 function BatteryDetailsRoute() {
   const { batteryId } = useParams();
@@ -103,12 +128,53 @@ function MainLayout() {
   );
 }
 
-export default function App() {
+function AppRoutes() {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-100 dark:bg-[#0b1220]">
+        Loading...
+      </div>
+    );
+  }
+
   return (
     <Routes>
-      <Route path="/" element={<MainLayout />} />
-      <Route path="/batteries/:batteryId" element={<BatteryDetailsRoute />} />
+      <Route
+        path="/login"
+        element={
+          isAuthenticated ? <Navigate to="/" replace /> : <Login />
+        }
+      />
+
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <MainLayout />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/batteries/:batteryId"
+        element={
+          <ProtectedRoute>
+            <BatteryDetailsRoute />
+          </ProtectedRoute>
+        }
+      />
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
   );
 }

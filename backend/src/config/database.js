@@ -1,36 +1,55 @@
-const sql = require('mssql');
 
-let poolPromise;
+const sql = require("mssql");
 
-function getConfig() {
-  return {
-    server: process.env.DB_SERVER,
-    database: process.env.DB_DATABASE,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    options: {
-      encrypt: String(process.env.DB_ENCRYPT || 'false').toLowerCase() === 'true',
-      trustServerCertificate: String(process.env.DB_TRUST_SERVER_CERTIFICATE || 'true').toLowerCase() === 'true'
-    },
-    pool: {
-      max: Number(process.env.DB_POOL_MAX || 20),
-      min: 0,
-      idleTimeoutMillis: 20000
-    },
-    requestTimeout: Number(process.env.DB_REQUEST_TIMEOUT_MS || 60000)
-  };
-}
+const dbConfig = {
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  server: process.env.DB_SERVER,
+  database: process.env.DB_DATABASE,
+  port: Number(process.env.DB_PORT),
 
-function getPool() {
-  if (!poolPromise) {
-    poolPromise = new sql.ConnectionPool(getConfig())
-      .connect()
-      .catch((err) => {
-        poolPromise = undefined;
-        throw err;
-      });
+  options: {
+    trustServerCertificate: true,
+    encrypt: false,
+  },
+
+  pool: {
+    max: 10,
+    min: 0,
+    idleTimeoutMillis: 30000,
+  },
+};
+
+let pool = null;
+
+const connectDB = async () => {
+  try {
+    if (pool?.connected) {
+      return pool;
+    }
+
+    pool = await new sql.ConnectionPool(dbConfig).connect();
+
+    console.log("SQL Server Connected");
+
+    return pool;
+  } catch (error) {
+    pool = null;
+    console.error("SQL Connection Error:", error.message);
+    throw error;
   }
-  return poolPromise;
-}
+};
 
-module.exports = { sql, getPool };
+const getPool = () => {
+  if (!pool?.connected) {
+    throw new Error("Database not connected.");
+  }
+
+  return pool;
+};
+
+module.exports = {
+  sql,
+  connectDB,
+  getPool,
+};
