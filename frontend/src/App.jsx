@@ -42,11 +42,42 @@ function BatteryDetailsRoute() {
   const { batteryId } = useParams();
   const navigate = useNavigate();
 
+  const [search, setSearch] = useState("");
+
+  const [darkMode, setDarkMode] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    return saved ? saved === "dark" : true;
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    if (darkMode) {
+      root.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [darkMode]);
+
   return (
-    <BatteryDetails
-      batteryId={batteryId}
-      onBack={() => navigate("/")}
-    />
+    <div className="flex flex-col min-h-screen bg-slate-100 dark:bg-[#0b1220] text-slate-900 dark:text-slate-100">
+      <Header
+        onToggleSidebar={() => {}}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((prev) => !prev)}
+        search={search}
+        setSearch={setSearch}
+      />
+
+      <main className="flex-1 overflow-y-auto">
+        <BatteryDetails
+          batteryId={batteryId}
+          onBack={() => navigate("/")}
+        />
+      </main>
+    </div>
   );
 }
 
