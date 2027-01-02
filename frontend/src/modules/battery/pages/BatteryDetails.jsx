@@ -391,7 +391,7 @@ export default function BatteryDetails({ batteryId, onBack }) {
       {/* Main Content */}
       {tab === 'home' && (
         <main className="grid h-full min-h-0 min-w-0 grid-rows-[minmax(0,1.18fr)_minmax(0,0.82fr)] gap-2.5 overflow-hidden">
-          <div className="grid min-h-0 min-w-0 grid-cols-[250px_minmax(0,1fr)] gap-2.5 overflow-hidden">
+          <div className="grid min-h-0 min-w-0 grid-cols-[550px_minmax(0,1fr)] gap-2.5 overflow-hidden">
             <section className="flex min-h-0 items-center justify-center overflow-hidden rounded-2xl border border-[#223249] bg-[#131c2b] p-2.5">
               <ClusterGauge
                 value={b.StateOfChargePercent}
@@ -402,7 +402,7 @@ export default function BatteryDetails({ batteryId, onBack }) {
             <div className="grid min-h-0 min-w-0 grid-cols-3 grid-rows-2 gap-2.5 overflow-hidden">
               <div className="flex min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#223249] bg-[#131c2b] px-4 py-3">
                 <div className="flex items-center gap-3 text-[17px] font-medium text-slate-200">
-                  <svg viewBox="0 0 24 24" width="34" height="34" fill="#ffd43b">
+                  <svg viewBox="0 0 24 24" width="50" height="50" className="shrink-0" fill="#ffd43b">
                     <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
                   </svg>
                   <span className="truncate">Voltage</span>
@@ -414,7 +414,7 @@ export default function BatteryDetails({ batteryId, onBack }) {
 
               <div className="flex min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#223249] bg-[#131c2b] px-4 py-3">
                 <div className="flex items-center gap-3 text-[17px] font-medium text-slate-200">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1e90ff] text-[18px] font-bold text-white">
+                  <span className="inline-flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-[#1e90ff] text-[24px] font-bold text-white">
                     A
                   </span>
                   <span className="truncate">Current</span>
@@ -431,7 +431,7 @@ export default function BatteryDetails({ batteryId, onBack }) {
 
               <div className="flex min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#223249] bg-[#131c2b] px-4 py-3">
                 <div className="flex items-center gap-3 text-[17px] font-medium text-slate-200">
-                  <svg viewBox="0 0 24 24" width="34" height="34" fill="#ff4d4f">
+                  <svg viewBox="0 0 24 24" width="50" height="50" className="shrink-0" fill="#ff4d4f">
                     <path d="M14 14.76V5a2 2 0 1 0-4 0v9.76a4 4 0 1 0 4 0z" />
                   </svg>
                   <span className="truncate">Temperature</span>
@@ -446,7 +446,7 @@ export default function BatteryDetails({ batteryId, onBack }) {
                   <span className="truncate">Charge Status</span>
                 </div>
                 <div className="flex items-center gap-3.5 text-[21px] font-semibold">
-                  <svg viewBox="0 0 24 24" width="38" height="38" className="shrink-0" fill="#8fa3bf">
+                  <svg viewBox="0 0 24 24" width="50" height="50" className="shrink-0" fill="#8fa3bf">
                     <path d="M6 3h9v18H6V3zm2 2v5h5V5H8zm10 3h2v6a2 2 0 0 1-2 2h-1v-2h1V8z" />
                   </svg>
                   <strong className={`truncate ${isCharging ? 'text-[#2ee87a]' : 'text-slate-100'}`}>
@@ -462,8 +462,8 @@ export default function BatteryDetails({ batteryId, onBack }) {
                 <div className="flex items-center gap-3.5 text-[21px] font-semibold">
                   <svg
                     viewBox="0 0 24 24"
-                    width="38"
-                    height="38"
+                    width="50"
+                    height="50"
                     className="shrink-0"
                     fill="none"
                     stroke="#2ee87a"
@@ -484,7 +484,7 @@ export default function BatteryDetails({ batteryId, onBack }) {
                   <span className="truncate">Health Index</span>
                 </div>
                 <div className="flex items-center gap-3.5 text-[21px] font-semibold">
-                  <svg viewBox="0 0 24 24" width="38" height="38" className="shrink-0" fill="#2ee87a">
+                  <svg viewBox="0 0 24 24" width="50" height="50" className="shrink-0" fill="#2ee87a">
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     <path
                       d="M9 12l2 2 4-4"
@@ -516,7 +516,7 @@ export default function BatteryDetails({ batteryId, onBack }) {
 
             <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-[#223249] bg-[#131c2b] px-4 py-3">
               <div className="mb-1.5 flex shrink-0 items-center gap-2.5">
-                <svg viewBox="0 0 24 24" width="32" height="32" className="shrink-0" fill="#ffc93c">
+                <svg viewBox="0 0 24 24" width="50" height="50" className="shrink-0" fill="#ffc93c">
                   <path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5a6 6 0 0 0-5-5.91V4a1 1 0 1 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2z" />
                 </svg>
                 <h3 className="m-0 truncate text-[17px] font-semibold text-slate-100">
@@ -670,16 +670,12 @@ export default function BatteryDetails({ batteryId, onBack }) {
           {
             id: 'home',
             label: 'Home',
-            icon: (
-              <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z" />
-            ),
+            icon: <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z" />,
           },
           {
             id: 'history',
             label: 'History',
-            icon: (
-              <path d="M5 13h3v7H5v-7zm5.5-5h3v12h-3V8zM16 4h3v16h-3V4z" />
-            ),
+            icon: <path d="M5 13h3v7H5v-7zm5.5-5h3v12h-3V8zM16 4h3v16h-3V4z" />,
           },
           {
             id: 'alerts',
