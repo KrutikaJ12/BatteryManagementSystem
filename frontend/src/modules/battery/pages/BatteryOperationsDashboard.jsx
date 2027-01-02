@@ -13,11 +13,11 @@ import {
 
 import { batteryOperationsApi } from "../api/batteryOperationsApi";
 import BatterySwapDialog from "../components/BatterySwapDialog";
-
+import Chart from "react-apexcharts";
 const statusOptions = [
   "",
   "IN_USE",
- 
+
   "CHARGING",
   "LOW_SOC",
   "SWAP_REQUIRED",
@@ -51,6 +51,106 @@ const getValue = (value, fallback = "—") =>
 const formatStatus = (status) =>
   status ? status.replaceAll("_", " ") : "UNKNOWN";
 
+function DistributionChart({
+  title,
+  subtitle,
+  labels,
+  values,
+  type = "donut",
+  colors,
+}) {
+  const total = values.reduce((sum, value) => sum + value, 0);
+
+  const options = {
+    chart: {
+      type,
+      toolbar: { show: false },
+      fontFamily: "inherit",
+    },
+    colors,
+    labels,
+    legend: {
+      position: "bottom",
+      fontSize: "12px",
+    },
+    dataLabels: {
+      enabled: total > 0,
+    },
+    stroke: {
+      width: 2,
+      colors: ["transparent"],
+    },
+    plotOptions: {
+      pie: {
+        donut: {
+          size: "68%",
+          labels: {
+            show: true,
+            total: {
+              show: true,
+              label: "Batteries",
+              formatter: (w) =>
+                w.globals.seriesTotals.reduce((a, b) => a + b, 0),
+            },
+          },
+        },
+      },
+      bar: {
+        borderRadius: 5,
+        columnWidth: "45%",
+      },
+    },
+    xaxis: {
+      categories: labels,
+    },
+    yaxis: {
+      min: 0,
+      forceNiceScale: true,
+      labels: {
+        formatter: (value) => Math.round(value),
+      },
+    },
+    grid: {
+      borderColor: "#94a3b8",
+      strokeDashArray: 4,
+    },
+    tooltip: {
+      y: {
+        formatter: (value) => `${value} batteries`,
+      },
+    },
+  };
+
+  return (
+    <section className="bg-white dark:bg-[#101c2e] border border-slate-200 dark:border-[#293c55] rounded-xl shadow-sm p-4">
+      <div className="mb-2">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+          {title}
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          {subtitle}
+        </p>
+      </div>
+
+      {total === 0 ? (
+        <div className=" h-45 xl:h-65  flex items-center justify-center text-sm text-slate-400">
+          No data available
+        </div>
+      ) : (
+        <Chart
+          type={type}
+          options={options}
+          series={
+            type === "bar"
+              ? [{ name: "Batteries", data: values }]
+              : values
+          }
+          height={220}
+        />
+      )}
+    </section>
+  );
+}
 export default function BatteryOperationsDashboard({ onOpenBattery }) {
   const [summary, setSummary] = useState({});
   const [pool, setPool] = useState([]);
@@ -77,12 +177,11 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
     setLoadingQueue(true);
 
     try {
-      const [summaryResponse, poolResponse, queueResponse] =
-        await Promise.all([
-          batteryOperationsApi.summary(),
-          batteryOperationsApi.batteries(filter),
-          batteryOperationsApi.swapQueue(),
-        ]);
+      const [summaryResponse, poolResponse, queueResponse] = await Promise.all([
+        batteryOperationsApi.summary(),
+        batteryOperationsApi.batteries(filter),
+        batteryOperationsApi.swapQueue(),
+      ]);
 
       setSummary(summaryResponse || {});
       setPool(poolResponse?.items || []);
@@ -90,7 +189,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
     } catch (err) {
       setError(err?.message || "Unable to load battery operations data.");
     } finally {
-      setLoadingPool(false);    
+      setLoadingPool(false);
       setLoadingQueue(false);
       setRefreshing(false);
     }
@@ -112,7 +211,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
     const lowSocCount = pool.filter(
       (battery) =>
         battery.status === "LOW_SOC" ||
-        (battery.soc != null && Number(battery.soc) < 20)
+        (battery.soc != null && Number(battery.soc) < 20),
     ).length;
 
     return [
@@ -120,7 +219,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
         label: "Batteries",
         value: getValue(
           summary.totalBatteries ?? summary.TotalBatteries,
-          pool.length
+          pool.length,
         ),
         icon: BatteryFull,
         color: "text-blue-600 dark:text-blue-400",
@@ -141,7 +240,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
         label: "Charging",
         value: getValue(
           summary.charging ?? summary.ChargingCount,
-          count("CHARGING")
+          count("CHARGING"),
         ),
         icon: Zap,
         color: "text-cyan-600 dark:text-cyan-400",
@@ -162,7 +261,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
         label: "Swap required",
         value: getValue(
           summary.swapRequired ?? summary.SwapRequiredCount,
-          swapQueue.length
+          swapQueue.length,
         ),
         icon: ArrowLeftRight,
         color: "text-rose-600 dark:text-rose-400",
@@ -174,7 +273,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
         label: "Faulted",
         value: getValue(
           summary.faulted ?? summary.FaultedCount,
-          count("FAULTED")
+          count("FAULTED"),
         ),
         icon: AlertTriangle,
         color: "text-red-600 dark:text-red-400",
@@ -186,7 +285,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
         label: "Offline",
         value: getValue(
           summary.offline ?? summary.OfflineCount,
-          count("OFFLINE")
+          count("OFFLINE"),
         ),
         icon: WifiOff,
         color: "text-slate-600 dark:text-slate-400",
@@ -382,6 +481,61 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
         </div>
       </section> */}
 
+      {/* BATTERY STATISTICS CHARTS */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+        <DistributionChart
+          title="Battery SOC Distribution"
+          subtitle={`Average SOC: ${summary.AverageSOC ?? "—"}%`}
+          labels={["0–25%", "25–50%", "50–75%", "75–100%"]}
+          values={[
+            Number(summary.SOC_0_25 ?? 0),
+            Number(summary.SOC_25_50 ?? 0),
+            Number(summary.SOC_50_75 ?? 0),
+            Number(summary.SOC_75_100 ?? 0),
+          ]}
+          colors={["#ef4444", "#f59e0b", "#3b82f6", "#10b981"]}
+        />
+
+        <DistributionChart
+          title="Battery SOH Distribution"
+          subtitle={`Average SOH: ${summary.AverageSOH ?? "—"}%`}
+          labels={["0–25%", "25–50%", "50–75%", "75–100%"]}
+          values={[
+            Number(summary.SOH_0_25 ?? 0),
+            Number(summary.SOH_25_50 ?? 0),
+            Number(summary.SOH_50_75 ?? 0),
+            Number(summary.SOH_75_100 ?? 0),
+          ]}
+          colors={["#ef4444", "#f59e0b", "#3b82f6", "#10b981"]}
+        />
+
+        <DistributionChart
+          title="Battery Temperature Distribution"
+          subtitle="Number of batteries in each temperature range"
+          type="bar"
+          labels={["0–15°C", "15–30°C", "30–45°C", "Above 45°C"]}
+          values={[
+            Number(summary.Temperature_0_15 ?? 0),
+            Number(summary.Temperature_15_30 ?? 0),
+            Number(summary.Temperature_30_45 ?? 0),
+            Number(summary.Temperature_Above45 ?? 0),
+          ]}
+          colors={["#3b82f6", "#10b981", "#f59e0b", "#ef4444"]}
+        />
+
+        <DistributionChart
+          title="Charging Status"
+          subtitle="Current charging state across the battery pool"
+          labels={["Charging", "Not Charging", "Unknown"]}
+          values={[
+            Number(summary.ChargingCount ?? 0),
+            Number(summary.NotChargingCount ?? 0),
+            Number(summary.ChargingUnknownCount ?? 0),
+          ]}
+          colors={["#06b6d4", "#64748b", "#f59e0b"]}
+        />
+      </div>
+
       {/* SEARCH AND FILTER */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
@@ -470,9 +624,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
                   >
                     <td className="px-5 py-3.5">
                       <div className="font-semibold text-slate-900 dark:text-white">
-                        {getValue(
-                          battery.batteryId ?? battery.BatterySerialNo
-                        )}
+                        {getValue(battery.batteryId ?? battery.BatterySerialNo)}
                       </div>
                       <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                         {getValue(battery.id ?? battery.BatteryID)}
