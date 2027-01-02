@@ -138,15 +138,6 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
           "linear-gradient(225deg, rgba(79,70,229,0.92) 0%, rgba(59,130,246,0.45) 45%, rgba(59,130,246,0) 78%)",
       },
       {
-        label: "Ready",
-        value: getValue(summary.ready ?? summary.ReadyCount, count("READY")),
-        icon: BatteryFull,
-        color: "text-emerald-600 dark:text-emerald-400",
-        bg: "bg-emerald-500/10 group-hover:bg-white/20",
-        cornerGradient:
-          "linear-gradient(225deg, rgba(5,150,105,0.92) 0%, rgba(20,184,166,0.45) 45%, rgba(20,184,166,0) 78%)",
-      },
-      {
         label: "Charging",
         value: getValue(
           summary.charging ?? summary.ChargingCount,
