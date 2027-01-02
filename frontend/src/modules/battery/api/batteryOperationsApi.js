@@ -87,5 +87,5 @@ export const batteryOperationsApi = {
     request(BASE, `/batteries/${batteryId}`),
 
   telemetry: (batteryId, params) =>
-    request(BASE, `/batteries/${batteryId}/telemetry${qs(params)}`),
+    request(`/batteries/${batteryId}/telemetry${qs(params)}`),
 };

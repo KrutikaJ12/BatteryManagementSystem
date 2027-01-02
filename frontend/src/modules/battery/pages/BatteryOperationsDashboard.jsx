@@ -1,4 +1,3 @@
-
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   RefreshCw,
@@ -29,27 +28,25 @@ const statusOptions = [
 
 const statusBadge = {
   OFFLINE:
-    "bg-slate-500/15 text-slate-400 border border-slate-500/30",
+    "bg-slate-200/80 text-slate-700 border border-slate-300/70 dark:bg-slate-500/15 dark:text-slate-300 dark:border-slate-500/30",
   IN_USE:
-    "bg-blue-500/15 text-blue-400 border border-blue-500/30",
+    "bg-blue-500/15 text-blue-700 border border-blue-500/30 dark:text-blue-400",
   READY:
-    "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
+    "bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 dark:text-emerald-400",
   CHARGING:
-    "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30",
+    "bg-cyan-500/15 text-cyan-700 border border-cyan-500/30 dark:text-cyan-400",
   LOW_SOC:
-    "bg-amber-500/15 text-amber-400 border border-amber-500/30",
+    "bg-amber-500/15 text-amber-700 border border-amber-500/30 dark:text-amber-400",
   FAULTED:
-    "bg-rose-500/15 text-rose-400 border border-rose-500/30",
+    "bg-rose-500/15 text-rose-700 border border-rose-500/30 dark:text-rose-400",
   SWAP_REQUIRED:
-    "bg-rose-500/15 text-rose-400 border border-rose-500/30",
+    "bg-rose-500/15 text-rose-700 border border-rose-500/30 dark:text-rose-400",
   WAITING_FOR_CHARGE:
-    "bg-orange-500/15 text-orange-400 border border-orange-500/30",
+    "bg-orange-500/15 text-orange-700 border border-orange-500/30 dark:text-orange-400",
 };
 
 const getValue = (value, fallback = "—") =>
-  value === null || value === undefined || value === ""
-    ? fallback
-    : value;
+  value === null || value === undefined || value === "" ? fallback : value;
 
 const formatStatus = (status) =>
   status ? status.replaceAll("_", " ") : "UNKNOWN";
@@ -73,7 +70,6 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
     pageSize: 50,
   });
 
-  // Fetch dashboard data from backend
   const refresh = useCallback(async () => {
     setError("");
     setRefreshing(true);
@@ -100,19 +96,15 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
     }
   }, [filter]);
 
-  // Initial load and filter changes
   useEffect(() => {
     refresh();
   }, [refresh]);
 
-  // Automatic refresh every 30 seconds
   useEffect(() => {
     const timer = setInterval(refresh, 30000);
-
     return () => clearInterval(timer);
   }, [refresh]);
 
-  // Dashboard statistics
   const stats = useMemo(() => {
     const count = (status) =>
       pool.filter((battery) => battery.status === status).length;
@@ -131,22 +123,28 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
           pool.length
         ),
         icon: BatteryFull,
-        color: "text-blue-400",
-        bg: "bg-blue-500/10",
+        color: "text-blue-600 dark:text-blue-400",
+        bg: "bg-blue-500/10 group-hover:bg-white/20",
+        cornerGradient:
+          "linear-gradient(225deg, rgba(37,99,235,0.92) 0%, rgba(79,70,229,0.45) 45%, rgba(79,70,229,0) 78%)",
       },
       {
         label: "In use",
         value: getValue(summary.inUse ?? summary.InUseCount, count("IN_USE")),
         icon: Activity,
-        color: "text-indigo-400",
-        bg: "bg-indigo-500/10",
+        color: "text-indigo-600 dark:text-indigo-400",
+        bg: "bg-indigo-500/10 group-hover:bg-white/20",
+        cornerGradient:
+          "linear-gradient(225deg, rgba(79,70,229,0.92) 0%, rgba(59,130,246,0.45) 45%, rgba(59,130,246,0) 78%)",
       },
       {
         label: "Ready",
         value: getValue(summary.ready ?? summary.ReadyCount, count("READY")),
         icon: BatteryFull,
-        color: "text-emerald-400",
-        bg: "bg-emerald-500/10",
+        color: "text-emerald-600 dark:text-emerald-400",
+        bg: "bg-emerald-500/10 group-hover:bg-white/20",
+        cornerGradient:
+          "linear-gradient(225deg, rgba(5,150,105,0.92) 0%, rgba(20,184,166,0.45) 45%, rgba(20,184,166,0) 78%)",
       },
       {
         label: "Charging",
@@ -155,18 +153,19 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
           count("CHARGING")
         ),
         icon: Zap,
-        color: "text-cyan-400",
-        bg: "bg-cyan-500/10",
+        color: "text-cyan-600 dark:text-cyan-400",
+        bg: "bg-cyan-500/10 group-hover:bg-white/20",
+        cornerGradient:
+          "linear-gradient(225deg, rgba(8,145,178,0.92) 0%, rgba(59,130,246,0.45) 45%, rgba(59,130,246,0) 78%)",
       },
       {
         label: "Low SOC",
-        value: getValue(
-          summary.lowSoc ?? summary.LowSocCount,
-          lowSocCount
-        ),
+        value: getValue(summary.lowSoc ?? summary.LowSocCount, lowSocCount),
         icon: AlertTriangle,
-        color: "text-amber-400",
-        bg: "bg-amber-500/10",
+        color: "text-amber-600 dark:text-amber-400",
+        bg: "bg-amber-500/10 group-hover:bg-white/20",
+        cornerGradient:
+          "linear-gradient(225deg, rgba(245,158,11,0.92) 0%, rgba(249,115,22,0.45) 45%, rgba(249,115,22,0) 78%)",
       },
       {
         label: "Swap required",
@@ -175,8 +174,10 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
           swapQueue.length
         ),
         icon: ArrowLeftRight,
-        color: "text-rose-400",
-        bg: "bg-rose-500/10",
+        color: "text-rose-600 dark:text-rose-400",
+        bg: "bg-rose-500/10 group-hover:bg-white/20",
+        cornerGradient:
+          "linear-gradient(225deg, rgba(244,63,94,0.92) 0%, rgba(249,115,22,0.45) 45%, rgba(249,115,22,0) 78%)",
       },
       {
         label: "Faulted",
@@ -185,8 +186,10 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
           count("FAULTED")
         ),
         icon: AlertTriangle,
-        color: "text-red-400",
-        bg: "bg-red-500/10",
+        color: "text-red-600 dark:text-red-400",
+        bg: "bg-red-500/10 group-hover:bg-white/20",
+        cornerGradient:
+          "linear-gradient(225deg, rgba(220,38,38,0.92) 0%, rgba(219,39,119,0.45) 45%, rgba(219,39,119,0) 78%)",
       },
       {
         label: "Offline",
@@ -195,8 +198,10 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
           count("OFFLINE")
         ),
         icon: WifiOff,
-        color: "text-slate-400",
-        bg: "bg-slate-500/10",
+        color: "text-slate-600 dark:text-slate-400",
+        bg: "bg-slate-500/10 group-hover:bg-white/20",
+        cornerGradient:
+          "linear-gradient(225deg, rgba(71,85,105,0.95) 0%, rgba(15,23,42,0.5) 45%, rgba(15,23,42,0) 78%)",
       },
     ];
   }, [pool, swapQueue, summary]);
@@ -223,23 +228,23 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
   };
 
   return (
-    <div className="space-y-5 text-slate-100">
-
+    <div className="space-y-5 text-slate-900 dark:text-slate-100">
       {/* PAGE HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Battery Operations
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Live battery pool, swap readiness, charging and BMS health
           </p>
         </div>
 
         <button
+          type="button"
           onClick={refresh}
           disabled={refreshing}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-[#17263c] text-sm font-medium text-slate-200 hover:bg-slate-700/70 disabled:opacity-60 cursor-pointer transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#17263c] text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/70 disabled:opacity-60 cursor-pointer transition-colors self-start sm:self-auto"
         >
           <RefreshCw
             className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`}
@@ -250,13 +255,13 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
 
       {/* ERROR MESSAGE */}
       {error && (
-        <div className="flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-400">
+        <div className="flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-700 dark:text-rose-400">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           {error}
         </div>
       )}
 
-      {/* KPI CARDS */}
+      {/* KPI CARDS WITH RIGHT-CENTERED ICON & TOP-CORNER GRADIENT */}
       <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-3">
         {stats.map((item) => {
           const Icon = item.icon;
@@ -264,52 +269,57 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
           return (
             <div
               key={item.label}
-              className="bg-[#101c2e] border border-[#293c55] rounded-xl px-4 py-4 shadow-lg"
+              className="group relative overflow-hidden bg-white dark:bg-[#101c2e] border border-slate-200 dark:border-[#293c55] hover:border-transparent rounded-xl px-4 py-4 shadow-sm dark:shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 ease-out cursor-pointer"
             >
-              <div className="flex items-center justify-between gap-2">
+              <div
+                style={{ backgroundImage: item.cornerGradient }}
+                className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              />
+
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <div>
+                  <p className="text-2xl font-bold leading-none text-slate-900 dark:text-white group-hover:text-white transition-colors duration-300">
+                    {item.value}
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 group-hover:text-white/95 mt-2 transition-colors duration-300">
+                    {item.label}
+                  </p>
+                </div>
+
                 <div
-                  className={`w-9 h-9 rounded-lg ${item.bg} ${item.color} flex items-center justify-center`}
+                  className={`w-10 h-10 rounded-lg shrink-0 ${item.bg} ${item.color} group-hover:text-white flex items-center justify-center transition-colors duration-300`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-5 h-5" />
                 </div>
               </div>
-
-              <p className="text-2xl font-bold text-white mt-3">
-                {item.value}
-              </p>
-
-              <p className="text-xs text-slate-400 mt-1">
-                {item.label}
-              </p>
             </div>
           );
         })}
       </div>
 
       {/* SWAP QUEUE */}
-      <section className="bg-[#101c2e] border border-[#293c55] rounded-xl shadow-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#293c55] flex items-center justify-between">
+      <section className="bg-white dark:bg-[#101c2e] border border-slate-200 dark:border-[#293c55] rounded-xl shadow-sm dark:shadow-lg overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-[#293c55] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <ArrowLeftRight className="w-4 h-4 text-cyan-400" />
-
+            <ArrowLeftRight className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             <div>
-              <h2 className="text-sm font-semibold text-white">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Swap queue
               </h2>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 EVs whose installed battery needs attention
               </p>
             </div>
           </div>
 
-          <span className="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+          <span className="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30">
             {swapQueue.length}
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs sm:text-sm text-left min-w-[700px]">
-            <thead className="bg-[#17263c] text-slate-400 text-[11px] uppercase tracking-wider">
+            <thead className="bg-slate-50 dark:bg-[#17263c] text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="px-5 py-3 font-medium">Asset</th>
                 <th className="px-5 py-3 font-medium">Current battery</th>
@@ -321,10 +331,13 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#293c55]">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#293c55]">
               {loadingQueue ? (
                 <tr>
-                  <td colSpan={7} className="px-5 py-8 text-center text-slate-400">
+                  <td
+                    colSpan={7}
+                    className="px-5 py-8 text-center text-slate-500 dark:text-slate-400"
+                  >
                     Loading swap queue...
                   </td>
                 </tr>
@@ -332,7 +345,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-5 py-8 text-center text-sm text-emerald-400"
+                    className="px-5 py-8 text-center text-sm text-emerald-600 dark:text-emerald-400 font-medium"
                   >
                     No battery swap is currently required.
                   </td>
@@ -341,36 +354,31 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
                 swapQueue.map((row, index) => (
                   <tr
                     key={row.asset ?? row.AssetID ?? index}
-                    className="hover:bg-[#192940] transition-colors"
+                    className="hover:bg-slate-50 dark:hover:bg-[#192940] transition-colors"
                   >
-                    <td className="px-5 py-3.5 font-medium text-white">
+                    <td className="px-5 py-3.5 font-medium text-slate-900 dark:text-white">
                       {getValue(row.asset ?? row.AssetName ?? row.AssetID)}
                     </td>
-
-                    <td className="px-5 py-3.5 text-slate-300">
+                    <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
                       {getValue(row.currentBattery ?? row.BatterySerialNo)}
                     </td>
-
-                    <td className="px-5 py-3.5 text-slate-300">
+                    <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
                       {formatStatus(row.status ?? row.Status)}
                     </td>
-
-                    <td className="px-5 py-3.5 text-slate-300">
+                    <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
                       {getValue(row.soc ?? row.StateOfChargePercent)}%
                     </td>
-
-                    <td className="px-5 py-3.5 text-slate-300">
+                    <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
                       {getValue(row.recommended ?? row.RecommendedBattery)}
                     </td>
-
-                    <td className="px-5 py-3.5 text-slate-300">
+                    <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
                       {getValue(row.readySoc ?? row.ReadySOC)}%
                     </td>
-
                     <td className="px-5 py-3.5">
                       <button
+                        type="button"
                         onClick={() => setSwapItem(row)}
-                        className="px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-400 hover:bg-blue-500/25 text-xs font-semibold transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-700 dark:text-blue-400 hover:bg-blue-500/25 text-xs font-semibold transition-colors cursor-pointer"
                       >
                         Swap
                       </button>
@@ -387,23 +395,22 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-
           <input
             type="text"
             value={filter.search}
             onChange={(event) => handleSearch(event.target.value)}
             placeholder="Search battery ID, serial, BMS ID or asset"
-            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-[#293c55] bg-[#101c2e] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-[#293c55] bg-white dark:bg-[#101c2e] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
           />
         </div>
 
         <select
           value={filter.status}
           onChange={(event) => handleStatusChange(event.target.value)}
-          className="px-4 py-2.5 text-sm rounded-xl border border-[#293c55] bg-[#101c2e] text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 sm:w-52 cursor-pointer"
+          className="px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-[#293c55] bg-white dark:bg-[#101c2e] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 sm:w-52 cursor-pointer"
         >
           {statusOptions.map((status) => (
-            <option key={status} value={status}>
+            <option key={status} value={status} className="dark:bg-[#101c2e]">
               {status ? formatStatus(status) : "All statuses"}
             </option>
           ))}
@@ -411,24 +418,23 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
       </div>
 
       {/* BATTERY POOL */}
-      <section className="bg-[#101c2e] border border-[#293c55] rounded-xl shadow-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#293c55] flex items-center justify-between gap-3">
+      <section className="bg-white dark:bg-[#101c2e] border border-slate-200 dark:border-[#293c55] rounded-xl shadow-sm dark:shadow-lg overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-[#293c55] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <BatteryCharging className="w-4 h-4 text-emerald-400" />
-
-            <h2 className="text-sm font-semibold text-white">
+            <BatteryCharging className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Battery pool
             </h2>
           </div>
 
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
             {pool.length} batteries loaded
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs sm:text-sm text-left min-w-[1050px]">
-            <thead className="bg-[#17263c] text-slate-400 text-[11px] uppercase tracking-wider">
+            <thead className="bg-slate-50 dark:bg-[#17263c] text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="px-5 py-3 font-medium">Battery</th>
                 <th className="px-5 py-3 font-medium">Status</th>
@@ -443,16 +449,22 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#293c55]">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#293c55]">
               {loadingPool ? (
                 <tr>
-                  <td colSpan={10} className="px-5 py-8 text-center text-slate-400">
+                  <td
+                    colSpan={10}
+                    className="px-5 py-8 text-center text-slate-500 dark:text-slate-400"
+                  >
                     Loading battery pool...
                   </td>
                 </tr>
               ) : pool.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="px-5 py-8 text-center text-slate-400">
+                  <td
+                    colSpan={10}
+                    className="px-5 py-8 text-center text-slate-500 dark:text-slate-400"
+                  >
                     No batteries match your search or status filter.
                   </td>
                 </tr>
@@ -460,19 +472,18 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
                 pool.map((battery) => (
                   <tr
                     key={battery.batteryId ?? battery.BatteryID}
-                    onClick={() => onOpenBattery?.(
-                      battery.batteryId ?? battery.BatteryID
-                    )}
-                    className="hover:bg-[#192940] transition-colors cursor-pointer"
+                    onClick={() =>
+                      onOpenBattery?.(battery.batteryId ?? battery.BatteryID)
+                    }
+                    className="hover:bg-slate-50 dark:hover:bg-[#192940] transition-colors cursor-pointer"
                   >
                     <td className="px-5 py-3.5">
-                      <div className="font-semibold text-white">
+                      <div className="font-semibold text-slate-900 dark:text-white">
                         {getValue(
                           battery.batteryId ?? battery.BatterySerialNo
                         )}
                       </div>
-
-                      <div className="text-[11px] text-slate-500 mt-1">
+                      <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                         {getValue(battery.id ?? battery.BatteryID)}
                       </div>
                     </td>
@@ -488,43 +499,35 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
                       </span>
                     </td>
 
-                    <td className="px-5 py-3.5 text-slate-400">
+                    <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400">
                       {getValue(battery.asset ?? battery.AssetName)}
                     </td>
 
-                    <td className="px-5 py-3.5 font-semibold text-white">
-                      {getValue(
-                        battery.soc ?? battery.StateOfChargePercent
-                      )}%
+                    <td className="px-5 py-3.5 font-semibold text-slate-900 dark:text-white">
+                      {getValue(battery.soc ?? battery.StateOfChargePercent)}%
                     </td>
 
-                    <td className="px-5 py-3.5 text-slate-400">
-                      {getValue(
-                        battery.soh ?? battery.StateOfHealthPercent
-                      )}
+                    <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400">
+                      {getValue(battery.soh ?? battery.StateOfHealthPercent)}
                     </td>
 
-                    <td className="px-5 py-3.5 text-slate-300">
+                    <td className="px-5 py-3.5 text-slate-700 dark:text-slate-300">
                       {getValue(battery.packV ?? battery.PackVoltageV)}
                     </td>
 
-                    <td className="px-5 py-3.5 text-slate-300">
+                    <td className="px-5 py-3.5 text-slate-700 dark:text-slate-300">
                       {getValue(battery.packA ?? battery.PackCurrentA)}
                     </td>
 
-                    <td className="px-5 py-3.5 text-slate-300">
-                      {getValue(
-                        battery.temp ?? battery.BatteryTemperatureC
-                      )}
+                    <td className="px-5 py-3.5 text-slate-700 dark:text-slate-300">
+                      {getValue(battery.temp ?? battery.BatteryTemperatureC)}
                     </td>
 
-                    <td className="px-5 py-3.5 text-slate-300">
-                      {getValue(
-                        battery.cellDelta ?? battery.CellVoltageDeltaV
-                      )}
+                    <td className="px-5 py-3.5 text-slate-700 dark:text-slate-300">
+                      {getValue(battery.cellDelta ?? battery.CellVoltageDeltaV)}
                     </td>
 
-                    <td className="px-5 py-3.5 text-slate-400 whitespace-nowrap">
+                    <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">
                       {getValue(battery.lastBms ?? battery.LastBmsDateTimeUtc)}
                     </td>
                   </tr>
