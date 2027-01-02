@@ -13,6 +13,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import mheLogo from '../assets/mheLogo.jpeg'
+import mhelogo from "../assets/mhelogo-no-bg.png"
 
 const Header = ({
   onToggleSidebar,
@@ -86,7 +87,7 @@ const Header = ({
           </div> */}
           <div className="flex items-center min-w-0">
             <img
-              src={mheLogo}
+              src={mhelogo}
               alt="MHE Mobility"
               className="h-10 w-auto max-w-45 object-contain"
             />
