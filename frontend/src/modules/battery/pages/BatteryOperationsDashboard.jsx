@@ -18,7 +18,7 @@ import BatterySwapDialog from "../components/BatterySwapDialog";
 const statusOptions = [
   "",
   "IN_USE",
-  "READY",
+ 
   "CHARGING",
   "LOW_SOC",
   "SWAP_REQUIRED",
@@ -94,7 +94,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
     } catch (err) {
       setError(err?.message || "Unable to load battery operations data.");
     } finally {
-      setLoadingPool(false);
+      setLoadingPool(false);    
       setLoadingQueue(false);
       setRefreshing(false);
     }
@@ -381,7 +381,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
             </tbody>
           </table>
         </div>
-      </section>
+      </section> */}
 
       {/* SEARCH AND FILTER */}
       <div className="flex flex-col sm:flex-row gap-3">

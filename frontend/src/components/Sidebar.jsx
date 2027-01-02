@@ -2,10 +2,6 @@ import React from "react";
 import {
   LayoutDashboard,
   FileBarChart2,
-  Activity,
-  BellRing,
-  Thermometer,
-  Settings,
 } from "lucide-react";
 
 const navItems = [
