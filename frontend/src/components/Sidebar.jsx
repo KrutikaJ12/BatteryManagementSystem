@@ -20,12 +20,9 @@ const reportSubItems = [
   { id: "cell-report", label: "Cell Report", icon: Cpu },
 ];
 
-const bottomItems = [
-  { id: "telemetry", label: "Telemetry", icon: Activity },
-  { id: "alerts", label: "Alerts & Alarms", icon: BellRing },
-  { id: "thermal", label: "Thermal Map", icon: Thermometer },
-  { id: "settings", label: "Settings", icon: Settings },
-];
+// const bottomItems = [
+//   { id: "telemetry", label: "Telemetry", icon: Activity },
+// ];
 
 const Sidebar = ({ isOpen, activePage, setActivePage }) => {
   const isReportActive =
@@ -124,7 +121,7 @@ const Sidebar = ({ isOpen, activePage, setActivePage }) => {
             )}
           </div>
 
-          {bottomItems.map(({ id, label, icon: Icon }) => {
+          {/* {bottomItems.map(({ id, label, icon: Icon }) => {
             const isActive = activePage === id;
             return (
               <button
@@ -145,7 +142,7 @@ const Sidebar = ({ isOpen, activePage, setActivePage }) => {
                 <span>{label}</span>
               </button>
             );
-          })}
+          })} */}
         </nav>
       </div>
 
