@@ -5,6 +5,10 @@ import {
   ChevronDown,
   FileSpreadsheet,
   Cpu,
+  Activity,
+  BellRing,
+  Thermometer,
+  Settings
 } from "lucide-react";
 
 const topItems = [

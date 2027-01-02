@@ -313,15 +313,27 @@ export default function BatteryDetails({ batteryId, onBack }) {
     <div className="fixed inset-0 z-40 grid grid-rows-[auto_minmax(0,1fr)_auto] gap-2.5 overflow-hidden bg-[#0a1019] px-3.5 py-2.5 font-sans text-slate-100">
       {/* Top Bar */}
       <header className="flex min-h-[52px] min-w-0 items-center justify-between gap-3.5 overflow-hidden rounded-[14px] border border-[#1c2a3f] bg-[#0f1724] px-5 py-1.5">
-        <div
-          onClick={onBack}
-          title="Back to batteries"
-          className="flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap"
-        >
-          <svg viewBox="0 0 24 24" className="h-9 w-9 shrink-0 text-slate-100" fill="currentColor">
-            <path d="M5 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 10h2l2-4h6v6h2V4h2v12h2v2h-2.1a3 3 0 0 0-5.8 0H7.9a3 3 0 0 0-5.8 0H1v-6l2-2z" />
-          </svg>
-          <span className="text-[19px] font-semibold">{displayTitle}</span>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onBack}
+            title="Back to batteries"
+            aria-label="Back to batteries"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#283850] bg-[#1a2436] text-xl font-bold text-slate-100 transition-colors hover:border-[#2ee87a]/60 hover:bg-[#223048] hover:text-[#2ee87a]"
+          >
+            ←
+          </button>
+
+          <div
+            onClick={onBack}
+            title="Back to batteries"
+            className="flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap"
+          >
+            <svg viewBox="0 0 24 24" className="h-9 w-9 shrink-0 text-slate-100" fill="currentColor">
+              <path d="M5 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 10h2l2-4h6v6h2V4h2v12h2v2h-2.1a3 3 0 0 0-5.8 0H7.9a3 3 0 0 0-5.8 0H1v-6l2-2z" />
+            </svg>
+            <span className="text-[19px] font-semibold">{displayTitle}</span>
+          </div>
         </div>
 
         <div className="h-[24px] w-px shrink-0 bg-[#2b3c54]" />
