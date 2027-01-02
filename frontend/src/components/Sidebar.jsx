@@ -46,10 +46,6 @@ const Sidebar = ({ isOpen, activePage, setActivePage }) => {
       }`}
     >
       <div>
-        <div className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-          Navigation
-        </div>
-
         <nav className="flex flex-col gap-1">
           {topItems.map(({ id, label, icon: Icon }) => {
             const isActive = activePage === id;

@@ -298,7 +298,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
       </div>
 
       {/* SWAP QUEUE */}
-      <section className="bg-white dark:bg-[#101c2e] border border-slate-200 dark:border-[#293c55] rounded-xl shadow-sm dark:shadow-lg overflow-hidden">
+      {/* <section className="bg-white dark:bg-[#101c2e] border border-slate-200 dark:border-[#293c55] rounded-xl shadow-sm dark:shadow-lg overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 dark:border-[#293c55] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <ArrowLeftRight className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
@@ -389,7 +389,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
             </tbody>
           </table>
         </div>
-      </section>
+      </section> */}
 
       {/* SEARCH AND FILTER */}
       <div className="flex flex-col sm:flex-row gap-3">
@@ -438,7 +438,7 @@ export default function BatteryOperationsDashboard({ onOpenBattery }) {
               <tr>
                 <th className="px-5 py-3 font-medium">Battery</th>
                 <th className="px-5 py-3 font-medium">Status</th>
-                <th className="px-5 py-3 font-medium">Asset</th>
+                <th className="px-5 py-3 font-medium">Machine No.</th>
                 <th className="px-5 py-3 font-medium">SOC</th>
                 <th className="px-5 py-3 font-medium">SOH</th>
                 <th className="px-5 py-3 font-medium">Pack V</th>
